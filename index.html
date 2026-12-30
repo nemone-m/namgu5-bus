@@ -1420,7 +1420,7 @@ body {
         key: "origin_to_jigegol",
         step: "1",
         title: "남구사회복지관 → 지게골역",
-        subtitle: "기점(신연초교·포부대) 출발 정보",
+        subtitle: "기점(지게골역 방면 남구사회복지관) 출발 정보",
         id: "신연초교·포부대 권역",
         next_stop: "지게골역 방면",
         target_idx: 15,
@@ -1666,10 +1666,15 @@ body {
       h2.textContent = card.title;
       var sub = document.createElement("p");
       sub.className = "dir-sub";
-      sub.textContent = card.subtitle || "";
+      sub.textContent = (card.key === "origin_to_jigegol")
+        ? "기점(지게골역 방면 남구사회복지관) 출발 정보"
+        : (card.subtitle || "");
       var metaLine = document.createElement("p");
       metaLine.className = "dir-meta";
-      var stopLabel = card.matched_stop ? (card.matched_stop + " · ") : "";
+      var stopName = (card.key === "origin_to_jigegol")
+        ? "남구사회복지관(회차)"
+        : (card.matched_stop || "");
+      var stopLabel = stopName ? (stopName + " · ") : "";
       metaLine.textContent = stopLabel + (card.id || "") + (card.next_stop ? " → " + card.next_stop : "");
 
       titleWrap.appendChild(tag);
