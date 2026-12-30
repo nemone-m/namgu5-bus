@@ -272,6 +272,161 @@ body {
   border-color: var(--green);
 }
 
+/* === 요약 카드(첫 화면) & 상세 화면 전환 === */
+.board.summary-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(25, 36, 30, 0.96) 0%, rgba(15, 22, 18, 0.98) 100%);
+  border: 1.5px solid rgba(114, 224, 148, 0.30);
+  border-left: 4px solid #3ecf6f;
+  border-radius: 18px;
+  padding: 18px 18px 15px;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.board.summary-card.card-step-2 {
+  border-color: rgba(116, 185, 255, 0.30);
+  border-left: 4px solid #59a8ff;
+}
+
+.board.summary-card:hover {
+  border-color: rgba(154, 240, 128, 0.72);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(154, 240, 128, 0.22);
+}
+
+.board.summary-card.card-step-2:hover {
+  border-color: rgba(126, 200, 255, 0.72);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(126, 200, 255, 0.22);
+}
+
+.board.summary-card:active {
+  transform: scale(0.985);
+}
+
+.board.summary-card .step-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(62, 207, 111, 0.16);
+  border: 1px solid rgba(62, 207, 111, 0.38);
+  color: #8df5a8;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  margin-bottom: 6px;
+}
+
+.board.summary-card.card-step-2 .step-tag {
+  background: rgba(89, 168, 255, 0.16);
+  border-color: rgba(89, 168, 255, 0.40);
+  color: #9eceff;
+}
+
+.board.summary-card .dir-title {
+  font-size: 18.5px;
+  letter-spacing: -0.02em;
+}
+
+.board.summary-card .primary-slot {
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  border-bottom: none;
+  padding: 13px 0 4px;
+}
+
+.summary-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.summary-more {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(154, 240, 128, 0.20);
+  border: 1.5px solid rgba(154, 240, 128, 0.62);
+  color: #d8ffca;
+  font-weight: 800;
+  font-size: 14.5px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  min-height: 38px;
+}
+
+.board.summary-card.card-step-2 .summary-more {
+  background: rgba(89, 168, 255, 0.22);
+  border: 1.5px solid rgba(116, 185, 255, 0.65);
+  color: #d4eaff;
+}
+
+.board.detail-card {
+  grid-column: 1 / -1;
+  border: 1.5px solid rgba(62, 207, 111, 0.55);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+}
+
+.board.detail-card.card-step-2 {
+  border-color: rgba(89, 168, 255, 0.55);
+}
+
+.detail-close-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: none;
+  background: #f2f7f3;
+  color: #0e1411;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.detail-close-btn:hover {
+  background: #ffffff;
+}
+
+.detail-close-btn:active {
+  transform: scale(0.95);
+}
+
+.detail-close-bottom {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  background: #f2f7f3;
+  color: #0e1411;
+  border-radius: 14px;
+}
+
+.boards.detail-mode {
+  grid-template-columns: 1fr;
+}
+
+
 .board-head {
   display: flex;
   align-items: flex-start;
@@ -519,9 +674,9 @@ body {
 
 .eta-num {
   font-family: "Barlow Condensed", "Do Hyeon", "Pretendard", sans-serif;
-  font-size: 56px;
+  font-size: 38px;
   font-weight: 700;
-  line-height: 0.95;
+  line-height: 1.05;
   color: var(--amber);
   font-variant-numeric: tabular-nums;
 }
@@ -531,13 +686,13 @@ body {
 }
 
 .eta-num.empty {
-  font-size: 26px;
+  font-size: 22px;
   color: var(--muted);
   font-family: "Pretendard", sans-serif;
 }
 
 .eta-unit {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--ink);
 }
@@ -1167,6 +1322,11 @@ body {
     return new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
   }
 
+  function isWeekendKst() {
+    var d = getKstNow().getDay();
+    return d === 0 || d === 6;
+  }
+
   function toSecOfDay(hhmm) {
     var p = hhmm.split(":");
     return parseInt(p[0], 10) * 3600 + parseInt(p[1], 10) * 60;
@@ -1174,8 +1334,7 @@ body {
 
   function getCard1Schedule(liveFirst) {
     var kst = getKstNow();
-    var day = kst.getDay();
-    var isWeekend = (day === 0 || day === 6);
+    var isWeekend = isWeekendKst();
     var table = isWeekend ? TIMETABLE_WEEKEND : TIMETABLE_WEEKDAY;
     var nowSec = kst.getHours() * 3600 + kst.getMinutes() * 60 + kst.getSeconds();
     var upcoming = [];
@@ -1235,7 +1394,7 @@ body {
         subtitle: "기점(신연초교·포부대) 출발 정보",
         id: "신연초교·포부대 권역",
         next_stop: "지게골역 방면",
-        target_idx: 11,
+        target_idx: 15,
         segment_start: 0,
         segment_end: 56,
         landmarks: [
@@ -1331,8 +1490,28 @@ body {
     ? currentData.fetched_at_ts * 1000
     : 0;
   var isFetching = false;
+  var activeCardKey = null;
   var savedScrollLeft = {};
   var lastCenteredBusLm = {};
+
+  function openDetail(cardKey) {
+    activeCardKey = cardKey;
+    render();
+    try {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (e) {
+      window.scrollTo(0, 0);
+    }
+    // 상세 화면을 열 때 데이터가 오래됐으면(25초 경과) 최신화
+    if (!currentData || !receivedAtMs || (Date.now() - receivedAtMs > 25000)) {
+      fetchArrivals(false);
+    }
+  }
+
+  function closeDetail() {
+    activeCardKey = null;
+    render();
+  }
 
   function safeGetPin() {
     try { return localStorage.getItem(PIN_KEY) || ""; } catch (e) { return ""; }
@@ -1356,7 +1535,8 @@ body {
     var now = new Date();
     var kst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
     var lp = (meta.last_bus || "22:40").split(":");
-    var fp = (meta.first_bus || "06:00").split(":");
+    var defaultFirst = isWeekendKst() ? "06:27" : (meta.first_bus || "06:00");
+    var fp = defaultFirst.split(":");
     var target = new Date(kst);
     target.setHours(parseInt(lp[0], 10), parseInt(lp[1], 10), 0, 0);
     var first = new Date(kst);
@@ -1364,7 +1544,7 @@ body {
 
     var el = document.getElementById("last-bus-pill");
     if (kst < first) {
-      el.innerHTML = "운행 전 · 첫차 <strong>" + meta.first_bus + "</strong>";
+      el.innerHTML = "운행 전 · 첫차 <strong>" + defaultFirst + "</strong>";
       return;
     }
     var diffSec = Math.floor((target - kst) / 1000);
@@ -1383,6 +1563,10 @@ body {
     return Math.max(0, rawSec - elapsed);
   }
 
+  function hasLocOrFirst(first) {
+    return !!(first && first.location_text);
+  }
+
   function formatEtaParts(sec) {
     if (sec === null) return { num: "정보 없음", unit: "", soon: false, empty: true };
     if (sec <= 60) return { num: "곧 도착", unit: "", soon: true, empty: false };
@@ -1392,7 +1576,7 @@ body {
   }
 
   function render() {
-    document.getElementById("first-bus").textContent = meta.first_bus;
+    document.getElementById("first-bus").textContent = isWeekendKst() ? "06:27" : meta.first_bus;
     document.getElementById("last-bus").textContent = meta.last_bus;
     document.getElementById("interval-val").textContent = "평시 " + meta.interval_normal_min + "분";
     formatLastBusCountdown();
@@ -1413,10 +1597,33 @@ body {
 
     var container = document.getElementById("boards");
     container.innerHTML = "";
+    container.classList.toggle("detail-mode", !!activeCardKey);
 
-    cards.forEach(function (card) {
+    var visibleCards = activeCardKey
+      ? cards.filter(function (c) { return c.key === activeCardKey; })
+      : cards;
+    if (activeCardKey && visibleCards.length === 0) {
+      activeCardKey = null;
+      visibleCards = cards;
+      container.classList.remove("detail-mode");
+    }
+
+    visibleCards.forEach(function (card) {
+      var isDetail = (activeCardKey === card.key);
       var board = document.createElement("article");
-      board.className = "board";
+      board.className = "board " + (isDetail ? "detail-card" : "summary-card") + (card.key === "jigegol_to_origin" ? " card-step-2" : "");
+      if (!isDetail) {
+        board.setAttribute("role", "button");
+        board.setAttribute("tabindex", "0");
+        board.setAttribute("aria-label", card.title + " 자세히 보기");
+        board.addEventListener("click", function () { openDetail(card.key); });
+        board.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            openDetail(card.key);
+          }
+        });
+      }
 
       var head = document.createElement("div");
       head.className = "board-head";
@@ -1442,6 +1649,7 @@ body {
       titleWrap.appendChild(metaLine);
 
       head.appendChild(titleWrap);
+
       board.appendChild(head);
 
       var arrivals = card.arrivals || [];
@@ -1496,9 +1704,9 @@ body {
         } else {
           var endEl = document.createElement("span");
           endEl.className = "eta-num empty";
-          endEl.textContent = "금일 운행 종료";
+          endEl.textContent = "운행 종료";
           etaWrap.appendChild(endEl);
-          stopsBadge.textContent = "첫차 " + (schedInfo.dayType === "주말" ? "06:27" : "06:00");
+          stopsBadge.textContent = schedInfo.dayType + " 기준";
         }
       } else if (first && first.seconds !== null && first.seconds !== undefined) {
         var parts = formatEtaParts(liveSeconds(first.seconds));
@@ -1522,7 +1730,7 @@ body {
         if (!currentData) {
           emptyEl.textContent = "불러오는 중";
         } else if (isAfterHours()) {
-          emptyEl.textContent = "운행 종료 (첫차 06:00)";
+          emptyEl.textContent = "운행 종료";
         } else {
           emptyEl.textContent = "도착 정보 없음";
         }
@@ -1532,6 +1740,30 @@ body {
       primary.appendChild(etaWrap);
       primary.appendChild(stopsBadge);
       board.appendChild(primary);
+
+      if (!isDetail) {
+        var sumFoot = document.createElement("div");
+        sumFoot.className = "summary-foot";
+        var sumHint = document.createElement("span");
+        if (isOriginCard && schedInfo && schedInfo.delayAlert) {
+          sumHint.textContent = "지연 안내 있음";
+          sumHint.style.color = "#ffe8b6";
+        } else if (hasLocOrFirst(first)) {
+          sumHint.textContent = first.location_text;
+        } else if (isAfterHours()) {
+          sumHint.textContent = isOriginCard
+            ? ("다음 첫차 " + (schedInfo ? (schedInfo.dayType === "주말" ? "06:27" : "06:00") : "06:00"))
+            : "";
+        }
+        var sumMore = document.createElement("span");
+        sumMore.className = "summary-more";
+        sumMore.textContent = "눌러서 자세히 보기 ›";
+        if (sumHint.textContent) sumFoot.appendChild(sumHint);
+        sumFoot.appendChild(sumMore);
+        board.appendChild(sumFoot);
+        container.appendChild(board);
+        return;
+      }
 
       if (isOriginCard && schedInfo && schedInfo.delayAlert) {
         var alertEl = document.createElement("div");
@@ -1557,7 +1789,7 @@ body {
       } else if (!currentData) {
         locVal.textContent = "위치 불러오는 중...";
       } else if (isAfterHours()) {
-        locVal.textContent = "운행 종료 (첫차 06:00)";
+        locVal.textContent = "운행 종료";
       } else {
         locVal.textContent = "실시간 위치 수신 대기 중";
       }
@@ -1571,8 +1803,7 @@ body {
       var targetIdx = typeof card.target_idx === "number" ? card.target_idx : segEnd;
       var landmarks = Array.isArray(card.landmarks) ? card.landmarks : [];
 
-      var kstDay = getKstNow().getDay();
-      var isWeekendDay = (kstDay === 0 || kstDay === 6);
+      var isWeekendDay = isWeekendKst();
       var maxBuses = isWeekendDay ? 2 : 3;
 
       var busPositions = [];
@@ -1631,7 +1862,7 @@ body {
           var node = document.createElement("div");
           var cls = "linear-node";
           var isTarget = card.key === "origin_to_jigegol"
-            ? lm.idx === 0
+            ? lm.idx === 15
             : (card.key === "jigegol_to_origin" && lm.idx === 46);
           var bp = busAtLandmark[idx] || null;
           var isBus1 = bp && bp.order === 1;
@@ -1784,6 +2015,15 @@ body {
       }
       board.appendChild(secList);
 
+      if (isDetail) {
+        var closeBtnBottom = document.createElement("button");
+        closeBtnBottom.type = "button";
+        closeBtnBottom.className = "detail-close-btn detail-close-bottom";
+        closeBtnBottom.textContent = "← 닫기 (첫 화면으로 돌아가기)";
+        closeBtnBottom.addEventListener("click", closeDetail);
+        board.appendChild(closeBtnBottom);
+      }
+
       container.appendChild(board);
     });
   }
@@ -1791,6 +2031,9 @@ body {
   function fetchArrivals(force) {
     if (isFetching) return;
     isFetching = true;
+    if (force) {
+      lastCenteredBusLm = {};
+    }
     var btn = document.getElementById("refresh-btn");
     btn.setAttribute("aria-busy", "true");
     fetch(force ? "/api/bus?force=1" : "/api/bus", { cache: "no-store" })
@@ -1878,7 +2121,7 @@ body {
   });
 
   document.getElementById("header-tt-btn").addEventListener("click", function () {
-    openTimetable("left");
+    openTimetable(isWeekendKst() ? "right" : "left");
   });
 
   document.getElementById("refresh-btn").addEventListener("click", function () {
@@ -1896,10 +2139,16 @@ body {
 
   setInterval(render, 1000);
   setInterval(function () {
-    if (document.visibilityState === "visible") {
+    if (document.visibilityState === "visible" && activeCardKey) {
       fetchArrivals(false);
     }
   }, 30000);
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && activeCardKey) {
+      closeDetail();
+    }
+  });
 })();
 </script>
 </body>
