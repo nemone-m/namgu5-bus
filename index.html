@@ -1230,6 +1230,7 @@ body {
 .board.summary-card .dir-meta {
   display: none;
 }
+
 </style>
 </head>
 <body>
@@ -1887,8 +1888,46 @@ body {
 
       var BUS_ICON_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-1 1.73V20a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-2H7v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2.27A2 2 0 0 1 3 16V5a2 2 0 0 1 2-2Zm0 4v5h14V7H5Zm2.5 8a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>';
 
-      // 지하철 승강장 스타일 선형 노선도 (긴 선 위에 정류장 표시 + 버스 아이콘)
-      if (landmarks.length > 0) {
+      // 깔끔한 1줄 선형 노선도 (기존 구조 + 기준 정류장 직전 3개 정류장 보강)
+      var displayLandmarks = landmarks.slice();
+      if (card.key === "origin_to_jigegol") {
+        var extraBeforeTarget = [
+          { idx: 10, label: "성지고(복귀)" },
+          { idx: 12, label: "신연초후문(복귀)" },
+          { idx: 14, label: "포부대(복귀)" }
+        ];
+        extraBeforeTarget.forEach(function (ex) {
+          var exists = displayLandmarks.some(function (lm) { return lm.idx === ex.idx; });
+          if (!exists) displayLandmarks.push(ex);
+        });
+        displayLandmarks.sort(function (a, b) { return a.idx - b.idx; });
+      }
+
+      function nearestDisplayLandmarkIdx(routeIdx) {
+        if (routeIdx === null || displayLandmarks.length === 0) return -1;
+        var best = -1;
+        var bestDist = 999;
+        displayLandmarks.forEach(function (lm, i) {
+          var d = Math.abs(lm.idx - routeIdx);
+          if (d < bestDist) {
+            bestDist = d;
+            best = i;
+          }
+        });
+        return best;
+      }
+
+      var busAtLandmark = {};
+      var busLm1 = -1;
+      busPositions.forEach(function (bp) {
+        var lmIdx = nearestDisplayLandmarkIdx(bp.routeIdx);
+        if (lmIdx >= 0 && !busAtLandmark[lmIdx]) {
+          busAtLandmark[lmIdx] = bp;
+        }
+        if (bp.order === 1) busLm1 = lmIdx;
+      });
+
+      if (displayLandmarks.length > 0) {
         var scrollWrap = document.createElement("div");
         scrollWrap.className = "linear-scroll";
         scrollWrap.addEventListener("click", function (ev) {
@@ -1901,7 +1940,7 @@ body {
         var focusNode = null;
         var targetNode = null;
 
-        landmarks.forEach(function (lm, idx) {
+        displayLandmarks.forEach(function (lm, idx) {
           var node = document.createElement("div");
           var cls = "linear-node";
           var isTarget = card.key === "origin_to_jigegol"
@@ -1968,25 +2007,24 @@ body {
 
         scrollWrap.addEventListener("scroll", function () {
           savedScrollLeft[card.key] = scrollWrap.scrollLeft;
-        }, { passive: true });
+        });
 
-        // 현재 버스(없으면 기준 정류장) 위치로 최초 1회(또는 버스 이동 시)만 가운데 정렬
+        var centerTarget = focusNode || targetNode;
+        var prevLm = lastCenteredBusLm[card.key];
+        var nextKey = busLm1 >= 0 ? String(busLm1) : (targetNode ? "target" : "none");
+
         requestAnimationFrame(function () {
-          var prevLm = lastCenteredBusLm[card.key];
-          var busChanged = (busLm1 >= 0 && prevLm !== busLm1);
-          if (busChanged || savedScrollLeft[card.key] === undefined) {
-            var anchor = focusNode || targetNode;
-            if (anchor && scrollWrap.scrollWidth > scrollWrap.clientWidth) {
-              var targetLeft = anchor.offsetLeft - (scrollWrap.clientWidth / 2) + (anchor.offsetWidth / 2);
-              scrollWrap.scrollLeft = Math.max(0, targetLeft);
-              savedScrollLeft[card.key] = scrollWrap.scrollLeft;
-              if (busLm1 >= 0) lastCenteredBusLm[card.key] = busLm1;
-            }
-          } else {
+          if (prevLm === nextKey && typeof savedScrollLeft[card.key] === "number") {
             scrollWrap.scrollLeft = savedScrollLeft[card.key];
+          } else if (centerTarget) {
+            var left = centerTarget.offsetLeft - scrollWrap.clientWidth / 2 + centerTarget.offsetWidth / 2;
+            scrollWrap.scrollLeft = Math.max(0, left);
+            savedScrollLeft[card.key] = scrollWrap.scrollLeft;
+            lastCenteredBusLm[card.key] = nextKey;
           }
         });
       }
+
       board.appendChild(locBanner);
 
       var secList = document.createElement("div");
