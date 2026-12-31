@@ -2079,9 +2079,9 @@ body {
           savedScrollLeft[card.key] = scrollWrap.scrollLeft;
         });
 
-        var centerTarget = focusNode || targetNode;
+        var centerTarget = targetNode || focusNode;
         var prevLm = lastCenteredBusLm[card.key];
-        var nextKey = busLm1 >= 0 ? String(busLm1) : (targetNode ? "target" : "none");
+        var nextKey = targetNode ? ("target_" + card.key) : (busLm1 >= 0 ? String(busLm1) : "none");
 
         requestAnimationFrame(function () {
           if (prevLm === nextKey && typeof savedScrollLeft[card.key] === "number") {
