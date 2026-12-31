@@ -398,6 +398,32 @@ body {
   border-color: rgba(89, 168, 255, 0.55);
 }
 
+.board.summary-card.card-step-3 {
+  border-color: rgba(183, 140, 255, 0.30);
+  border-left: 4px solid #b78cff;
+}
+
+.board.summary-card.card-step-3:hover {
+  border-color: rgba(202, 168, 255, 0.72);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(202, 168, 255, 0.22);
+}
+
+.board.summary-card.card-step-3 .step-tag {
+  background: rgba(183, 140, 255, 0.16);
+  border-color: rgba(183, 140, 255, 0.40);
+  color: #dcc6ff;
+}
+
+.board.summary-card.card-step-3 .summary-more {
+  background: rgba(183, 140, 255, 0.22);
+  border: 1.5px solid rgba(202, 168, 255, 0.65);
+  color: #efe4ff;
+}
+
+.board.detail-card.card-step-3 {
+  border-color: rgba(183, 140, 255, 0.55);
+}
+
 .detail-close-btn {
   appearance: none;
   display: inline-flex;
@@ -1517,6 +1543,48 @@ body {
           { idx: 56, label: "복지관" }
         ],
         arrivals: []
+      },
+      {
+        key: "beomil_to_origin",
+        step: "3",
+        title: "범일역 → 남구사회복지관",
+        subtitle: "범일역 정류장 도착 시간",
+        id: "beomil",
+        next_stop: "조방면옥",
+        target_idx: 36,
+        segment_start: 24,
+        segment_end: 56,
+        landmarks: [
+          { idx: 24, label: "탑마트" },
+          { idx: 26, label: "지게골역" },
+          { idx: 27, label: "문현교차로" },
+          { idx: 29, label: "문현역" },
+          { idx: 30, label: "성동초입구" },
+          { idx: 31, label: "이마트문현" },
+          { idx: 32, label: "범2호교" },
+          { idx: 33, label: "시민장례식장" },
+          { idx: 34, label: "국밥골목" },
+          { idx: 35, label: "평화시장" },
+          { idx: 36, label: "범일역" },
+          { idx: 37, label: "조방면옥" },
+          { idx: 38, label: "성동APT" },
+          { idx: 39, label: "무지개다리" },
+          { idx: 40, label: "이마트문현" },
+          { idx: 41, label: "국제금융센터" },
+          { idx: 42, label: "성동초입구" },
+          { idx: 43, label: "문현역" },
+          { idx: 44, label: "대림시티" },
+          { idx: 45, label: "문현교차로" },
+          { idx: 46, label: "지게골역" },
+          { idx: 47, label: "청호탕" },
+          { idx: 48, label: "탑마트" },
+          { idx: 49, label: "우성APT" },
+          { idx: 50, label: "대성주택" },
+          { idx: 52, label: "수정사" },
+          { idx: 55, label: "포부대" },
+          { idx: 56, label: "복지관" }
+        ],
+        arrivals: []
       }
     ]
   };
@@ -1650,7 +1718,7 @@ body {
     visibleCards.forEach(function (card) {
       var isDetail = (activeCardKey === card.key);
       var board = document.createElement("article");
-      board.className = "board " + (isDetail ? "detail-card" : "summary-card") + (card.key === "jigegol_to_origin" ? " card-step-2" : "");
+      board.className = "board " + (isDetail ? "detail-card" : "summary-card") + (card.key === "jigegol_to_origin" ? " card-step-2" : (card.key === "beomil_to_origin" ? " card-step-3" : ""));
       if (!isDetail) {
         board.setAttribute("role", "button");
         board.setAttribute("tabindex", "0");
@@ -1945,7 +2013,9 @@ body {
           var cls = "linear-node";
           var isTarget = card.key === "origin_to_jigegol"
             ? lm.idx === 15
-            : (card.key === "jigegol_to_origin" && lm.idx === 46);
+            : (card.key === "jigegol_to_origin"
+              ? lm.idx === 46
+              : (card.key === "beomil_to_origin" && lm.idx === 36));
           var bp = busAtLandmark[idx] || null;
           var isBus1 = bp && bp.order === 1;
           var isBus2 = bp && bp.order === 2;
