@@ -80,6 +80,37 @@ const CARD2_LANDMARKS = [
   { idx: 56, label: "복지관" },
 ];
 
+const CARD3_LANDMARKS = [
+  { idx: 24, label: "탑마트" },
+  { idx: 26, label: "지게골역" },
+  { idx: 27, label: "문현교차로" },
+  { idx: 29, label: "문현역" },
+  { idx: 30, label: "성동초입구" },
+  { idx: 31, label: "이마트문현" },
+  { idx: 32, label: "범2호교" },
+  { idx: 33, label: "시민장례식장" },
+  { idx: 34, label: "국밥골목" },
+  { idx: 35, label: "평화시장" },
+  { idx: 36, label: "범일역" },
+  { idx: 37, label: "조방면옥" },
+  { idx: 38, label: "성동APT" },
+  { idx: 39, label: "무지개다리" },
+  { idx: 40, label: "이마트문현" },
+  { idx: 41, label: "국제금융센터" },
+  { idx: 42, label: "성동초입구" },
+  { idx: 43, label: "문현역" },
+  { idx: 44, label: "대림시티" },
+  { idx: 45, label: "문현교차로" },
+  { idx: 46, label: "지게골역" },
+  { idx: 47, label: "청호탕" },
+  { idx: 48, label: "탑마트" },
+  { idx: 49, label: "우성APT" },
+  { idx: 50, label: "대성주택" },
+  { idx: 52, label: "수정사" },
+  { idx: 55, label: "포부대" },
+  { idx: 56, label: "복지관" },
+];
+
 let cachedLineId = null;
 let cachedLineAt = 0;
 let cachedPayload = null;
@@ -262,8 +293,13 @@ module.exports = async function handler(req, res) {
       ? jigeMatches[jigeMatches.length - 1].idx
       : Math.min(46, stops.length - 1);
 
+    // 3번 카드 기준 정류장: 범일역 (회차·남구종합사회복지관 방면)
+    const beomilIdx = findStopIdx(stops, (s) => s.name.includes("범일역"), Math.min(36, stops.length - 1));
+    const beomilStop = stops[beomilIdx];
+
     const card1Arrivals = buildArrivalsForTarget(stops, activeBuses, originIdx, stops.length);
     const card2Arrivals = buildArrivalsForTarget(stops, activeBuses, jigeReturnIdx, stops.length);
+    const card3Arrivals = buildArrivalsForTarget(stops, activeBuses, beomilIdx, stops.length);
 
     // 가능하면 지게골역 정류소 실제 도착예정시간(min1/min2)으로 보정
     const jigeStop = stops[jigeReturnIdx];
@@ -294,6 +330,41 @@ module.exports = async function handler(req, res) {
             card2Arrivals[1].seconds = min2 === 0 ? 30 : min2 * 60;
             if (Number.isFinite(st2) && st2 >= 0) card2Arrivals[1].stops_away = st2;
             card2Arrivals[1].estimated = false;
+          }
+        }
+      } catch {
+        // 도착예정시간 보조 호출 실패 시 노선 위치 기반 추정치 유지
+      }
+    }
+
+    // 가능하면 범일역 정류소 실제 도착예정시간(min1/min2)으로 보정
+    if (beomilStop && beomilStop.nodeid) {
+      try {
+        const arrXml3 = await fetchBims(
+          "stopArrByBstopid",
+          { bstopid: beomilStop.nodeid },
+          keyParam
+        );
+        const arrItems3 = parseXmlItems(arrXml3);
+        const namgu5_3 = arrItems3.find(
+          (it) =>
+            (it.lineid || "") === lineId ||
+            (it.lineno || "").replace(/\s+/g, "") === "남구5"
+        );
+        if (namgu5_3) {
+          const min1 = Number(namgu5_3.min1);
+          const st1 = Number(namgu5_3.station1);
+          if (card3Arrivals[0] && Number.isFinite(min1) && min1 >= 0) {
+            card3Arrivals[0].seconds = min1 === 0 ? 30 : min1 * 60;
+            if (Number.isFinite(st1) && st1 >= 0) card3Arrivals[0].stops_away = st1;
+            card3Arrivals[0].estimated = false;
+          }
+          const min2 = Number(namgu5_3.min2);
+          const st2 = Number(namgu5_3.station2);
+          if (card3Arrivals[1] && Number.isFinite(min2) && min2 >= 0) {
+            card3Arrivals[1].seconds = min2 === 0 ? 30 : min2 * 60;
+            if (Number.isFinite(st2) && st2 >= 0) card3Arrivals[1].stops_away = st2;
+            card3Arrivals[1].estimated = false;
           }
         }
       } catch {
@@ -341,6 +412,21 @@ module.exports = async function handler(req, res) {
           availability: okAny ? "available" : "missing",
           arrivals: card2Arrivals,
         },
+        {
+          id: beomilStop?.nodeid || "beomil",
+          key: "beomil_to_origin",
+          step: "3",
+          title: "범일역 → 남구사회복지관",
+          subtitle: "범일역 정류장 도착 시간",
+          next_stop: "조방면옥",
+          matched_stop: beomilStop?.name || "범일역",
+          target_idx: beomilIdx,
+          segment_start: 24,
+          segment_end: Math.max(56, stops.length - 1),
+          landmarks: CARD3_LANDMARKS,
+          availability: okAny ? "available" : "missing",
+          arrivals: card3Arrivals,
+        },
       ],
     };
 
@@ -364,6 +450,7 @@ module.exports = async function handler(req, res) {
       cards: [
         { id: "origin", key: "origin_to_jigegol", availability: "missing", arrivals: [] },
         { id: "BSB179810204", key: "jigegol_to_origin", availability: "missing", arrivals: [] },
+        { id: "beomil", key: "beomil_to_origin", availability: "missing", arrivals: [] },
       ],
     });
   }
