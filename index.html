@@ -228,6 +228,7 @@ body {
 }
 
 .live-dot {
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1259,8 +1260,8 @@ body {
     </div>
 
     <div class="status-bar">
+      <span class="last-bus-pill" id="last-bus-pill" style="display:none"></span>
       <span class="live-dot" id="live-status">실시간 조회 중...</span>
-      <span class="last-bus-pill" id="last-bus-pill">막차 22:40</span>
     </div>
   </header>
 
@@ -1577,10 +1578,13 @@ body {
     first.setHours(parseInt(fp[0], 10), parseInt(fp[1], 10), 0, 0);
 
     var el = document.getElementById("last-bus-pill");
-    if (kst < first) {
-      el.innerHTML = "운행 전 · 첫차 <strong>" + defaultFirst + "</strong>";
+    if (!el) return;
+    // Show only from 21:00 KST onward
+    if (kst.getHours() < 21) {
+      el.style.display = "none";
       return;
     }
+    el.style.display = "";
     var diffSec = Math.floor((target - kst) / 1000);
     if (diffSec <= 0) {
       el.innerHTML = "오늘 막차 <strong>운행 종료</strong> (" + meta.last_bus + ")";
